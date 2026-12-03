@@ -95,11 +95,11 @@ G_s^{-1/2}G_\pi G_s^{-1/2}\quad\text{is diagonal for every }\pi,
 In particular use the unpermuted input. Let $`w=\mu_\star/N`$ and $`z_i=\|v_i\|^2-w`$, so $`\sum_i z_i=0`$. With $`\mathbf 1`$ the all-ones vector and $`J=\mathbf1\mathbf1^\dagger`$, the difference from the symmetric Gram is
 
 ```math
-G_{\rm id}-G_s=ta(z\mathbf1^\dagger+\mathbf1z^\dagger)
-+a^2\operatorname{diag}(z).
+G_{\mathrm{id}}-G_s=ta(z\mathbf1^\dagger+\mathbf1z^\dagger)
++a^2\mathrm{diag}(z).
 ```
 
-Write $`G_s^{-1/2}=bI+c_0J`$, with $`b=1/\sqrt{\lambda_\perp}`$ and $`d=1/\sqrt{\lambda_0}`$. The equality $`\sqrt{\lambda_0}=\kappa\sqrt{\lambda_\perp}`$ gives $`c_0=(d-b)/N=-2td/a`$. For $`i\ne j`$, the entry of $`G_s^{-1/2}(G_{\rm id}-G_s)G_s^{-1/2}`$ is $`(tabd+a^2bc_0)(z_i+z_j)=-tabd(z_i+z_j)`$. Diagonality and $`tabd>0`$ imply $`z_i+z_j=0`$ for each pair. When $`N\ge3`$, all $`z_i`$ vanish. Thus the original no-jump Gram itself equals $`G_s`$.
+Write $`G_s^{-1/2}=bI+c_0J`$, with $`b=1/\sqrt{\lambda_\perp}`$ and $`d=1/\sqrt{\lambda_0}`$. The equality $`\sqrt{\lambda_0}=\kappa\sqrt{\lambda_\perp}`$ gives $`c_0=(d-b)/N=-2td/a`$. For $`i\ne j`$, the entry of $`G_s^{-1/2}(G_{\mathrm{id}}-G_s)G_s^{-1/2}`$ is $`(tabd+a^2bc_0)(z_i+z_j)=-tabd(z_i+z_j)`$. Diagonality and $`tabd>0`$ imply $`z_i+z_j=0`$ for each pair. When $`N\ge3`$, all $`z_i`$ vanish. Thus the original no-jump Gram itself equals $`G_s`$.
 
 Every jump is perfectly localized at equality. Distinct jump vectors are orthogonal, and their inner product at sites $`i\ne j`$ comes only from the common two-hole string. Up to exchanging the order of the inner product, it is $`\gamma\langle v_i,v_j\rangle`$. It follows that the $`v_i`$ for $`i\ge 1`$ are mutually orthogonal.
 
