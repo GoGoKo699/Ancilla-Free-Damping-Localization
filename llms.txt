@@ -1,0 +1,20 @@
+# Ancilla-Free Damping Localization
+
+> A Fourier circuit localizes one known amplitude-damping fault without a protected register. A separate converse gives the exact success benchmark and its minimum protected dimension.
+
+## Science
+
+- [README](README.md): headline results, resource comparison and reader routes.
+- [Channel model](science/model.md): uniform prior, one parallel interrogation, Kraus operators and forced site output.
+- [Exact memory](science/exact-memory.md): unrestricted score, square-root POVM, symmetric Gram reduction, equality and the protected-dimension converse, including small arrays.
+- [Fourier protocol](science/fourier-protocol.md): paired-half state, jump and no-jump readout, ideal gate count and fixed-strength asymptotics.
+- [Related work](references/RELATED_WORK.md): primary comparisons with tagged and idler-free channel-position protocols.
+- [Bibliography](references/references.bib): citation metadata.
+
+## Learn and verify
+
+- [Learning route](learning/README.md): textbook selection and routes through the science.
+- [Anchor bridge](learning/ANCHOR_BRIDGE.md): Kraus, POVM and discrimination results used here.
+- [Milestones](learning/MILESTONES.md): 30 steps from the channel model to the native receiver and exact memory theorem.
+- [Verification guide](verification/README.md): reproduction commands and tested scope.
+- [Science checker](verification/check_science.py): state-vector and formula checks.
