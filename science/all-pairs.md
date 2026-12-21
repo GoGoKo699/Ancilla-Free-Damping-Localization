@@ -21,7 +21,7 @@ Fix $`\mu=1/4`$ and choose $`0\le x\le1`$. If $`d=0`$, take $`x=0`$ and omit the
 \begin{aligned}
 |\psi\rangle={}&\sqrt{1-\mu(1+x)/2}\,|\varnothing\rangle u\\
 &+\sqrt{x\mu/N}\sum_j|\{j\}\rangle f_j\\
-&+\sqrt{\frac{(1-x)\mu}{N(N-1)}}
+&+\sqrt{(1-x)\mu/[N(N-1)]}
 \sum_{j\lt k}\omega^{jk}|\{j,k\}\rangle u.
 \end{aligned}
 ```

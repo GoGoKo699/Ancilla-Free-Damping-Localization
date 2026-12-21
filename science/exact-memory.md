@@ -64,7 +64,7 @@ Let $`|\varnothing\rangle`$ denote the hole vacuum and $`|\{i\}\rangle`$ the cor
 ```math
 |\psi_\star\rangle
 =\sqrt{1-\mu_\star}\,|\varnothing\rangle|0\rangle_A
-+\sqrt{\frac{\mu_\star}{N}}\sum_{i=1}^N|\{i\}\rangle|i\rangle_A
++\sqrt{\mu_\star/N}\sum_{i=1}^N|\{i\}\rangle|i\rangle_A
 ```
 
 using $`N+1`$ orthogonal reference states. The no-jump Gram is $`G_s`$ at the optimizer. The jump vectors are mutually orthogonal and orthogonal to every no-jump vector. For two different locations, the only shared sensor string in their jump vectors is the two-hole string at those locations, where their reference tags differ. A jump from the vacuum component carries a one-hole sensor string with tag zero, whereas the no-jump vector ties that same string to its location tag. Every other jump component contains two holes. A joint measurement can consequently use the optimal square-root measurement on the no-jump span and assign the orthogonal jump states to their exact locations. This attains both branch bounds in one POVM.
