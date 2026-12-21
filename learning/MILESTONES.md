@@ -1,14 +1,14 @@
 # Thirty milestones in amplitude-damping localization
 
-The **11 background milestones** connect the channel model, the available registers and the discrimination problem. The **19 innovation milestones** give separate space to the exact-memory proof and the Fourier protocol before comparing their guarantees. Use the [Watrous bridge](ANCHOR_BRIDGE.md) for the source edition, relevant sections and notation.
+The **11 background milestones** connect the channel model, the available registers and the discrimination problem. The **19 innovation milestones** begin with exact attainment, then use two contrasting Fourier constructions to explain how the score changes when protected dimensions are missing. Use the [Watrous bridge](ANCHOR_BRIDGE.md) for the source edition, relevant sections and notation.
 
 | Phase | Milestones | Scientific role |
 |---|---|---|
 | Background and preliminaries | [M01](#m01-a-hidden-location)–[M11](#m11-the-full-excited-state-benchmark) | The channel, available records, state discrimination and excited-state benchmark |
 | Narrative and innovation | [M12](#m12-the-first-two-hole-count-moments)–[M16](#m16-a-compact-reference-that-attains-the-value) | The moment bound and an exact attaining protocol |
 | Narrative and innovation | [M17](#m17-uniqueness-on-the-symmetric-signal-span)–[M22](#m22-sufficiency-and-necessity-of-protected-dimension) | Equality in both branch readouts and the minimum protected dimension |
-| Narrative and innovation | [M23](#m23-a-two-hole-fourier-probe)–[M28](#m28-the-same-first-correction-at-zero-memory) | The Fourier protocol, its circuit and its matching first correction |
-| Narrative and innovation | [M29](#m29-checking-the-finite-construction)–[M30](#m30-the-complete-memory-and-accuracy-comparison) | Finite checks and interpretation of the resource gap |
+| Narrative and innovation | [M23](#m23-a-two-hole-fourier-probe)–[M26](#m26-when-a-small-jump-error-helps) | Perfect jump localization on two halves, then the improvement from allowing small jump errors |
+| Narrative and innovation | [M27](#m27-one-measurement-for-both-branches)–[M30](#m30-the-complete-memory-and-accuracy-comparison) | Loss identity, approximate rank constraints and a quantitative comparison of memory budgets |
 
 ## Phase I. Background and preliminaries
 
@@ -140,7 +140,7 @@ The **11 background milestones** connect the channel model, the available regist
 
 **Prerequisites.** [M02](#m02-the-damping-channel), [M03](#m03-output-states-and-branch-weights), [M05](#m05-a-measurement-that-must-name-one-site), [M06](#m06-location-hypotheses-as-a-state-ensemble).
 
-**Conceptual connection.** This benchmark reaches the leading damping probability and has a specific first correction. It supplies the comparison for both project protocols.
+**Conceptual connection.** This benchmark reaches the leading damping probability and has a specific first correction. It supplies the comparison for the project protocols.
 
 **Sources.** [Sensing model](../science/model.md)
 
@@ -280,96 +280,96 @@ The **11 background milestones** connect the channel model, the available regist
 
 ### M23 A two-hole Fourier probe
 
-**Central question.** How can the exposed array encode more no-jump information without protected storage?
+**Central question.** How can the exposed array carry its own location information?
 
-**Understanding target.** Split an even array into two halves. Form a superposition of the fully excited string with pairs having one hole in each half, and weight the pair amplitudes by Fourier phases.
+**Understanding target.** Superpose the all-excited string with pairs of holes in opposite halves of an even array. Track the Fourier phase of each pair and explain why measuring parity alone preserves it.
 
 **Prerequisites.** [M04](#m04-exposed-probes-and-protected-storage), [M11](#m11-the-full-excited-state-benchmark), [M14](#m14-removing-weight-from-multiple-holes).
 
-**Conceptual connection.** Two holes allow relative phases among alternative starting configurations. The construction can trade a small amount of jump probability for information on the no-jump trials.
+**Conceptual connection.** A jump flips parity. A single parity bit can select a decoder without revealing which initial pair was present.
 
-**Sources.** [Fourier protocol](../science/fourier-protocol.md)
+**Sources.** [Split-array probe](../science/fourier-protocol.md#probe-and-jump-localization)
 
-### M24 Reading parity without exposing the hole pattern
+### M24 Perfect jump readout and its cost
 
-**Central question.** Why can the receiver determine the branch before deciding the site?
+**Central question.** How can one recover the added hole, and which signal does the split lose?
 
-**Understanding target.** Follow hole parity through each channel operator. Explain why a parity measurement separates jump and no-jump outputs while keeping coherence within the observed parity sector.
+**Understanding target.** Use the inverse Fourier readout to infer the original paired address after a jump. On no-jump trials find the missing half-contrast direction and explain how the Givens circuit reads the other modes. Check the eight-site score and the odd-array extension.
 
-**Prerequisites.** [M03](#m03-output-states-and-branch-weights), [M05](#m05-a-measurement-that-must-name-one-site), [M23](#m23-a-two-hole-fourier-probe).
+**Prerequisites.** [M08](#m08-square-root-measurement-on-the-support), [M15](#m15-the-exact-unrestricted-probability), [M23](#m23-a-two-hole-fourier-probe).
 
-**Conceptual connection.** A reversible parity computation, one readout and its inverse can implement the branch measurement without holding a protected qubit during interrogation.
+**Conceptual connection.** An explicit quadratic-size circuit with no protected qubits recovers the first correction in full. The missing direction matters at the next order.
 
-**Sources.** [Fourier protocol](../science/fourier-protocol.md)
+**Sources.** [Fourier circuit and score](../science/fourier-protocol.md) · [Verification](../verification/README.md)
 
-### M25 Fourier orthogonality and jump readout
+### M25 Spreading pairs and compressing tags
 
-**Central question.** Why do three-hole jump records still reveal the jumped site?
+**Central question.** What changes if any two sites can form the pair?
 
-**Understanding target.** Analyze jumps in opposite halves and in the same half separately. Use hole occupancy and orthogonality of Fourier rows or columns to explain why distinct jump vectors have zero overlap.
+**Understanding target.** Assign equal magnitudes and Fourier phases to all pairs, then move part of their mean hole count to single holes carrying nonorthogonal tags. Compute the one-site probabilities and second factorial moment. Identify the one XOR bit that reveals the branch without measuring the tag separately.
 
-**Prerequisites.** [M07](#m07-the-gram-matrix-of-pure-signals), [M23](#m23-a-two-hole-fourier-probe), [M24](#m24-reading-parity-without-exposing-the-hole-pattern).
+**Prerequisites.** [M12](#m12-the-first-two-hole-count-moments), [M16](#m16-a-compact-reference-that-attains-the-value), [M24](#m24-perfect-jump-readout-and-its-cost).
 
-**Conceptual connection.** The one-hole jump branch already stores the location directly. The three-hole contribution can identify the original paired address and leave the extra hole as the report.
+**Conceptual connection.** Frame columns trade the number of tag directions against jump ambiguity. At zero memory, the pairs alone restore the no-jump direction.
 
-**Sources.** [Fourier protocol](../science/fourier-protocol.md)
+**Sources.** [All-pairs preparation](../science/all-pairs.md#preparation-and-branch-readout)
 
-### M26 The even-sector Gram matrix
+### M26 When a small jump error helps
 
-**Central question.** What information about location remains on a no-jump trial?
+**Central question.** Why is accepting a jump error worth it?
 
-**Understanding target.** Identify the common mode, the contrast between the two array halves, and the zero-sum directions within each half. Relate them to the spectrum of the Fourier no-jump Gram matrix.
+**Understanding target.** Remove two entries from a vanishing Fourier sum and bound the resulting overlap. Translate the Frobenius bound on the Gram perturbation into a score loss using the square-root measurement. Compare this third-order cost with the second-order no-jump improvement and the gate costs of the two receivers.
 
-**Prerequisites.** [M08](#m08-square-root-measurement-on-the-support), [M13](#m13-the-symmetric-no-jump-gram-matrix), [M23](#m23-a-two-hole-fourier-probe), [M24](#m24-reading-parity-without-exposing-the-hole-pattern).
+**Prerequisites.** [M08](#m08-square-root-measurement-on-the-support), [M13](#m13-the-symmetric-no-jump-gram-matrix), [M25](#m25-spreading-pairs-and-compressing-tags).
 
-**Conceptual connection.** The half-contrast mode vanishes in the signal span. Equal square-root Gram diagonals make the score computable from the occupied eigenvalues.
+**Conceptual connection.** Exact jump recognition is one design choice. The best average score with no memory instead balances both branches to second order.
 
-**Sources.** [Fourier protocol](../science/fourier-protocol.md)
+**Sources.** [Jump overlaps](../science/all-pairs.md#how-much-the-jump-overlaps-cost) · [Measurement synthesis](../science/all-pairs.md#implementing-the-measurement)
 
-### M27 Compiling the no-jump square-root readout
+### M27 One measurement for both branches
 
-**Central question.** How does the receiver turn these eigenspaces into measured site labels?
+**Central question.** Which errors must a nearly optimal strategy suppress simultaneously?
 
-**Understanding target.** Track the inverse Fourier phases, the within-half number-preserving rotations and the reference-mode operations. Match their output amplitudes on the common mode and on each within-half zero-sum subspace.
+**Understanding target.** Dilate one reporting POVM into orthogonal projections and expand the two contributions to its score. Complete the weighted squares to identify the costs of multiple holes, imperfect alignment on no-jump outputs and jump mistakes.
 
-**Prerequisites.** [M08](#m08-square-root-measurement-on-the-support), [M24](#m24-reading-parity-without-exposing-the-hole-pattern), [M26](#m26-the-even-sector-gram-matrix).
+**Prerequisites.** [M05](#m05-a-measurement-that-must-name-one-site), [M12](#m12-the-first-two-hole-count-moments), [M15](#m15-the-exact-unrestricted-probability).
 
-**Conceptual connection.** Measuring the final one-hole coordinate implements the support-restricted square-root measurement. Gate costs assume all-to-all connectivity.
+**Conceptual connection.** Dilation changes the mathematical representation of the measurement while leaving the input tag dimension intact. All three costs refer to the same strategy.
 
-**Sources.** [Fourier protocol](../science/fourier-protocol.md)
+**Sources.** [Loss identity](../science/memory-bounds.md#a-loss-identity-for-one-receiver) · [Watrous bridge](ANCHOR_BRIDGE.md)
 
-### M28 The same first correction at zero memory
+### M28 Approximate orthogonality and limited rank
 
-**Central question.** What comparison survives when the array grows?
+**Central question.** Can a small reference compensate by concentrating the holes on a few sites?
 
-**Understanding target.** Expand the exact score and the Fourier score at fixed damping, then identify their common leading and first-order terms. Explain how an extra excited probe extends the result to an odd array.
+**Understanding target.** Bound the total occupation of a chosen subset from the no-jump error. Use the closeness of jump vectors to orthogonal readout spaces to constrain the Gram of hole removals. Project onto the range of the singleton tags and bound the one-hole probability.
 
-**Prerequisites.** [M11](#m11-the-full-excited-state-benchmark), [M15](#m15-the-exact-unrestricted-probability), [M25](#m25-fourier-orthogonality-and-jump-readout), [M26](#m26-the-even-sector-gram-matrix), [M27](#m27-compiling-the-no-jump-square-root-readout).
+**Prerequisites.** [M19](#m19-uniform-one-hole-weights-from-equality), [M20](#m20-perfect-jump-localization-and-the-site-labels), [M27](#m27-one-measurement-for-both-branches).
 
-**Conceptual connection.** The matching correction gives a finite-size advantage over the excited-state strategy. It leaves an order-N⁻² shortfall bound from the unrestricted optimum.
+**Conceptual connection.** Limited tag rank, nearly uniform occupation and few jump mistakes force weight into the more expensive multiple-hole sector. This gives the matching second-order bound for sublinear memory.
 
-**Sources.** [Exact-memory proof](../science/exact-memory.md) · [Fourier protocol](../science/fourier-protocol.md)
+**Sources.** [Subset estimates](../science/memory-bounds.md#occupations-of-arbitrary-subsets) · [Small-memory bound](../science/memory-bounds.md#the-small-memory-bound)
 
-### M29 Checking the finite construction
+### M29 The last missing direction
 
-**Central question.** Which numerical checks can catch a wrong state or receiver?
+**Central question.** Why can the receiver still pay a measurable price with just one tag missing?
 
-**Understanding target.** Reconstruct branch vectors for small arrays and compare their Gram entries, orthogonality and success probabilities with the formulas. Include a check at a damping value where the two benchmarks are separated.
+**Understanding target.** Use the jump and no-jump compatibility relation to bound singleton overlap with the vacuum. Remove its direction from the singleton tags, then compare the complementary rank estimate with a lower bound on the smallest site occupations.
 
-**Prerequisites.** [M15](#m15-the-exact-unrestricted-probability), [M25](#m25-fourier-orthogonality-and-jump-readout), [M26](#m26-the-even-sector-gram-matrix), [M28](#m28-the-same-first-correction-at-zero-memory).
+**Prerequisites.** [M21](#m21-the-protected-label-for-the-vacuum), [M27](#m27-one-measurement-for-both-branches), [M28](#m28-approximate-orthogonality-and-limited-rank).
 
-**Conceptual connection.** A finite check can expose a sign error, a missing normalization or a rank convention. The asymptotic and dimension claims come from the proofs.
+**Conceptual connection.** The vacuum accounts for one full dimension. A bound uniform even for a single-site subset resolves the final gap of order $`N^{-3}`$.
 
-**Sources.** [Verification guide](../verification/README.md) · [Exact-memory proof](../science/exact-memory.md) · [Fourier protocol](../science/fourier-protocol.md)
+**Sources.** [Vacuum estimate](../science/memory-bounds.md#why-the-vacuum-still-costs-a-dimension) · [Finite checks](../verification/README.md)
 
 ### M30 The complete memory and accuracy comparison
 
-**Central question.** When is protected storage necessary for this localization task?
+**Central question.** Which accuracy goals actually require protected storage?
 
-**Understanding target.** State the exact optimum and protected-dimension requirement, then state which terms the exposed-only protocol recovers. Keep the uniform prior, single parallel round, known damping and ideal gates in the account.
+**Understanding target.** Compare the split-array circuit, the all-pairs probe, compressed Fourier tags and the exact tagged protocol. Distinguish recovering the first correction, reducing the leading no-memory gap, matching the second correction and attaining the finite optimum. Explain which conclusions require fixed damping as the array grows.
 
-**Prerequisites.** [M11](#m11-the-full-excited-state-benchmark), [M22](#m22-sufficiency-and-necessity-of-protected-dimension), [M28](#m28-the-same-first-correction-at-zero-memory), [M29](#m29-checking-the-finite-construction).
+**Prerequisites.** [M22](#m22-sufficiency-and-necessity-of-protected-dimension), [M26](#m26-when-a-small-jump-error-helps), [M28](#m28-approximate-orthogonality-and-limited-rank), [M29](#m29-the-last-missing-direction).
 
-**Conceptual connection.** The work distinguishes exact optimality from recovery of the whole first correction. It provides an explicit no-protected-memory protocol while leaving the optimal second-order gap at zero storage open.
+**Conceptual connection.** A linear dimension can improve the second correction, while matching it requires nearly the entire tag space. The attainable curve at intermediate fractions leaves a precise question about the optimal coefficient.
 
-**Sources.** [Sensing model](../science/model.md) · [Exact-memory proof](../science/exact-memory.md) · [Fourier protocol](../science/fourier-protocol.md)
+**Sources.** [Memory theorem](../science/memory-bounds.md#memory-theorem) · [Achieved scores](../science/all-pairs.md#what-different-memory-sizes-achieve) · [Exact memory](../science/exact-memory.md)

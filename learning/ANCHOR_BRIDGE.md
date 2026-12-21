@@ -10,8 +10,8 @@ The educational anchor is John Watrous, *The Theory of Quantum Information*, Cam
 |---|---|---|
 | [§§2.1.2–2.1.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf) | Describe the exposed array and the protected reference as distinct tensor factors. Take a partial trace to model loss of access to the environment. | M01–M04 |
 | [§§2.2.1–2.2.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf) | Check trace preservation through the Kraus operators and connect the Kraus sum to an environment traced out after an isometry. | M02–M03 |
-| [§§2.3.1–2.3.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf) | Describe the final location decision as a POVM and interpret intermediate parity measurements as part of that one measurement. | M05, M24, M27 |
-| [§3.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) | Form the ensemble, write its discrimination SDP, and use the optimality conditions and square-root measurement on the ensemble support. | M06–M09, M13–M21, M26–M27 |
+| [§§2.3.1–2.3.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf) | Describe the final location decision as a POVM and interpret intermediate parity measurements as part of that one measurement. | M05, M23–M27 |
+| [§3.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) | Form the ensemble, write its discrimination SDP, and use the optimality conditions and square-root measurement on the ensemble support. | M06–M09, M13–M21, M24–M26 |
 
 ## Translate the notation
 
@@ -47,4 +47,10 @@ The protected-dimension result needs more than an optimal discrimination value. 
 
 The Fourier construction takes a different route through the same discrimination framework. It puts phases on pairs of holes in opposite halves of the array. Fourier orthogonality separates the jump states, and the remaining no-jump Gram matrix admits a square-root readout on an explicit support. The protocol uses these facts to reach the unrestricted $`1/N`$ coefficient at fixed damping strength with no protected reference. The eigenspace computation and circuit are project-specific. [Fourier protocol](../science/fourier-protocol.md)
 
-Use the [30-milestone map](MILESTONES.md) to work from the channel model to both conclusions. The [verification guide](../verification/README.md) describes how to check the finite instances.
+## From a measurement to a quantitative memory constraint
+
+[Watrous, Theorem 2.42](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf) represents a general measurement using orthogonal outcome spaces and fresh workspace. Apply this once to the receiver that must name a site. Both possible channel branches use the same projections $`\Pi_i`$. For a jump vector $`z_i`$ at site $`i`$, the component $`(I-\Pi_i)z_i`$ measures the amplitude sent to wrong reports. Summing those squared errors controls how far the jump Gram can be from diagonal. The [loss identity](../science/memory-bounds.md#a-loss-identity-for-one-receiver) couples this information to the no-jump errors. The tag vectors recorded on input retain their original dimension because the workspace is supplied for the measurement.
+
+The square-root measurement of [Watrous, Eqs. (3.49)–(3.52)](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) also gives a constructive way to tolerate small jump errors. With eight sites and damping probability one half, the [all-pairs probe](../science/all-pairs.md) puts probability 7/8 on the all-excited state and 1/224 on each of the 28 two-hole words. The receiver measures hole parity, applies the appropriate square-root readout and reports the observed site. The resulting success 0.57155 exceeds the split-array score 0.56976 without using any protected register. The uniform bound over possible receivers comes from the [rank argument](../science/memory-bounds.md#the-jump-gram-and-available-rank).
+
+Use the [30-milestone map](MILESTONES.md) to connect the exact theorem to the different memory scales. The [verification guide](../verification/README.md) describes how to check the finite instances.
