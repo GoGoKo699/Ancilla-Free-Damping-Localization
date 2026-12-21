@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '93288b15b7980d9d212b7d90017d948cede53438'
+      CAPTURE_REVISION: '9cb16beb2a113274909182e8b9c6e0a0b316e74b'
       PROOF_PAGE: 'science/memory-bounds.md'
     steps:
       - name: Check out validation helper source
