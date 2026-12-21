@@ -1,6 +1,6 @@
 # Exact success and the minimum protected register
 
-A parallel interrogator sends one qubit through each of $`N`$ slots. An index $`i`$ chosen uniformly from $`\{1,\ldots,N\}`$ locates a known amplitude-damping channel of strength $`0<\gamma<1`$. Every other slot acts as the identity. The interrogator may prepare an arbitrary state of the probes and a protected reference $`A`$, then measure them jointly and report one location on every trial. The environment is inaccessible. The reference dimension is measured during the channel use. Fresh readout workspace and retained classical random labels are allowed.
+A parallel interrogator sends one qubit through each of $`N`$ slots. An index $`i`$ chosen uniformly from $`\{1,\ldots,N\}`$ locates a known amplitude-damping channel of strength $`0\lt\gamma\lt1`$. Every other slot acts as the identity. The interrogator may prepare an arbitrary state of the probes and a protected reference $`A`$, then measure them jointly and report one location on every trial. The environment is inaccessible. The reference dimension is measured during the channel use. Fresh readout workspace and retained classical random labels are allowed.
 
 Write $`t=\sqrt{1-\gamma}`$ and $`a=1-t`$. The unrestricted optimal correct-location probability is
 
@@ -9,6 +9,8 @@ P^\star(N,\gamma)=\gamma+\frac{t^2(1+t)}{a+2Nt}.
 ```
 
 For $`N\ge 3`$, exactly achieving this probability requires a protected reference of dimension at least $`N+1`$. An $`(N+1)`$-dimensional reference attains it. Thus the exact implementation requires $`\lceil\log_2(N+1)\rceil`$ protected qubits if the reference is encoded into qubits. The small arrays $`N=1`$ and $`N=2`$ require protected dimension $`1`$ and $`2`$ respectively.
+
+The [quantitative memory bound](memory-bounds.md) addresses near-optimality. It gives a uniform estimate of the success lost in terms of the number of missing dimensions, including the cost of losing just one tag.
 
 ## The two channel branches
 

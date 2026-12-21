@@ -1,6 +1,6 @@
 # A Fourier probe with no protected memory
 
-The array has one exposed qubit per site. Exactly one uniformly chosen site undergoes amplitude damping of known strength $`0<\gamma<1`$. All other sites apply the identity. The receiver outputs a site on every trial. The probe and receiver below use only the exposed qubits, including during the measurement. The circuit assumes a known damping basis, ideal operations and all-to-all two-qubit connectivity.
+The array has one exposed qubit per site. Exactly one uniformly chosen site undergoes amplitude damping of known strength $`0\lt\gamma\lt1`$. All other sites apply the identity. The receiver outputs a site on every trial. The probe and receiver below use only the exposed qubits, including during the measurement. The circuit assumes a known damping basis, ideal operations and all-to-all two-qubit connectivity.
 
 Write $`t=\sqrt{1-\gamma}`$ and $`a=1-t`$. A hole denotes the physical ground state $`|0\rangle`$ against the all-excited background. In the hole-bit convention used for the circuit, bit one denotes a hole. If $`h_i`$ projects onto a hole at site $`i`$, the no-jump Kraus operator is $`K_{0,i}=tI+a h_i`$. The jump operator $`K_{1,i}`$ inserts a hole at site $`i`$ with amplitude $`\sqrt{\gamma}`$, and annihilates components that already have a hole there. These labels identify two terms of the output density matrix. The receiver learns which term occurred by measuring the probes' hole parity.
 
@@ -74,7 +74,7 @@ Both preparation and adaptive readout use $`O(N^2)`$ all-to-all two-qubit gates 
 
 ## Fixed-strength asymptotics
 
-At fixed $`0<\gamma<1`$, expansion of the circuit score gives
+At fixed $`0\lt\gamma\lt1`$, expansion of the circuit score gives
 
 ```math
 P_N(q)=\gamma+\frac{(t+a\sqrt{2q})^2-2\gamma q}{N}
@@ -88,6 +88,6 @@ P_N(1/8)=\gamma+\frac{t(1+t)}{2N}-\frac{3\gamma}{4N^2}
 +O_\gamma(N^{-3}).
 ```
 
-The [unrestricted optimum](exact-memory.md) has the same first two terms and second-order coefficient $`-\gamma/4`$. The circuit's gap is therefore $`\gamma/(2N^2)+O_\gamma(N^{-3})`$. The optimal second-order coefficient over all probes without protected memory remains open. The independent all-excited probe instead gives $`\gamma+t^2/N`$, so this circuit preserves the full order-$`1/N`$ improvement for every fixed $`0<\gamma<1`$.
+The [unrestricted optimum](exact-memory.md) has the same first two terms and second-order coefficient $`-\gamma/4`$. The circuit's gap is therefore $`\gamma/(2N^2)+O_\gamma(N^{-3})`$. The [all-pairs probe](all-pairs.md) halves this leading gap by allowing small jump errors. Its second-order coefficient $`-\gamma/2`$ is [optimal without protected memory](memory-bounds.md). The independent all-excited probe instead gives $`\gamma+t^2/N`$, so this circuit preserves the full order-$`1/N`$ improvement for every fixed $`0\lt\gamma\lt1`$.
 
 For odd $`N\ge5`$, apply the even-size construction to $`N-1`$ sites and start the remaining probe excited. Measure the remaining probe first. Its decay identifies its position. Otherwise use the even-size receiver and return one of the other $`N-1`$ sites. The uniform-prior success is $`(N-1)P_{N-1}(1/8)/N+\gamma/N`$. Substitution gives the same expansion through order $`N^{-2}`$.
