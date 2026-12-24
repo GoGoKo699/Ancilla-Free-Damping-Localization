@@ -39,7 +39,7 @@ These statements resolve three different accuracy questions.
 - **A fixed positive fraction of the gap** can be recovered with any positive limiting fraction of the tag space. This follows from the [Fourier frame construction](all-pairs.md#what-different-memory-sizes-achieve). Conversely, such an improvement requires $`r=\Omega(N)`$ by the first bound.
 - **Matching the assisted second-order coefficient** is equivalent to missing only $`o(N)`$ dimensions. With just one dimension missing, the cost is still of order $`N^{-3}`$. Exact success needs all $`N+1`$ dimensions for $`N\ge3`$.
 
-The exact optimal coefficient at intermediate fractions and the finite-array optimum for general restricted memory remain open. The theorem concerns protected dimension during interrogation. Temporary workspace for readout is free in this model.
+The [sharp fractional law](fractional-memory.md) determines the optimal coefficient at intermediate fractions. The general restricted optimum at finite array size remains open. The theorem concerns protected dimension during interrogation. Temporary workspace for readout is free in this model.
 
 ## A loss identity for one receiver
 

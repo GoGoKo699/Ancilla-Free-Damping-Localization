@@ -1,6 +1,6 @@
 # Ancilla-Free Damping Localization
 
-> A single damped site must be named on every trial. No reference recovers the first-order improvement, and a linear protected dimension is necessary for a fixed fraction of the second-order gain.
+> A single damped site must be named on every trial. The exposed probes recover the first-order improvement without a reference, and a linear protected dimension is necessary for a fixed fraction of the second-order gain.
 
 ## Science
 
@@ -9,7 +9,9 @@
 - [Exact memory](science/exact-memory.md): unrestricted score, square-root POVM, symmetric Gram reduction, equality and the protected-dimension converse, including small arrays.
 - [Fourier protocol](science/fourier-protocol.md): paired-half state, jump and no-jump readout, ideal gate count and fixed-strength asymptotics.
 - [All pairs](science/all-pairs.md) gives the probe, compressed Fourier tags, physical readout, finite score, achievable fractional curve and gate costs.
-- [Memory bounds](science/memory-bounds.md) proves the exact second-order coefficient without protection and the uniform order of the gap with missing dimensions. The full intermediate coefficient is open.
+- [Memory bounds](science/memory-bounds.md) proves the exact second-order coefficient without protection and the uniform order of the gap with missing dimensions. The following two files settle the intermediate coefficient.
+- [Fractional memory](science/fractional-memory.md) gives the sharp converse and the one-eighth crossover.
+- [Complementary probe](science/complementary-probe.md) realizes the optimal coefficient at every fixed interior fraction.
 - [Related work](references/RELATED_WORK.md): primary comparisons with tagged and idler-free channel-position protocols.
 - [Bibliography](references/references.bib): citation metadata.
 
@@ -21,3 +23,4 @@
 - [Verification guide](verification/README.md): reproduction commands and tested scope.
 - [Science checker](verification/check_science.py): state-vector and formula checks.
 - [Memory checker](verification/check_memory.py) tests the loss identity, rank estimates and all-pairs readout.
+- [Fraction checker](verification/check_fraction.py) tests complementary sequences, Kraus outputs and the crossover.

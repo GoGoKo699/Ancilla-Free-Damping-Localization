@@ -19,11 +19,26 @@ For fixed damping strength as the array grows, the [memory bounds](science/memor
 P^\star-P_r=\Theta_\gamma\!\left(\frac{N+1-r}{N^3}\right).
 ```
 
-Every $`r=o(N)`$ retains the same leading gap as no protected memory. Every positive limiting fraction of $`N`$ can reduce that gap. The gap becomes $`o(N^{-2})`$ exactly when at most a vanishing fraction of the $`N+1`$ required dimensions is missing. Exact attainment needs all of them for $`N\ge3`$. The exact coefficient at an intermediate fraction remains open.
+Every $`r=o(N)`$ retains the same leading gap as no protected memory. Every positive limiting fraction of $`N`$ can reduce that gap. The gap becomes $`o(N^{-2})`$ exactly when at most a vanishing fraction of the $`N+1`$ required dimensions is missing. Exact attainment needs all of them for $`N\ge3`$.
+
+## When pairs of holes help
+
+Fix $`\gamma`$ and let $`r/N\to\alpha`$ with $`0\lt\alpha\lt1`$. The [optimal scaled gap](science/fractional-memory.md) changes form at **one eighth**.
+
+```math
+\lim_{N\to\infty}\frac{N^2(P^\star-P_r)}{\gamma}
+=
+\begin{cases}
+(1-\alpha)(1/4-\alpha),&\alpha\le 1/8,\\
+(1-\alpha)/(64\alpha),&\alpha\ge 1/8 .
+\end{cases}
+```
+
+A ground-state entry in the array is a hole. Above the threshold, and at equality, the optimal coefficient is attainable with zero or one hole. Below it, adding pairs is essential. The [complementary probe](science/complementary-probe.md) gives these pairs the Fourier directions missing from the single-hole labels. With one sixteenth of the array size in protected dimensions the scaled gap falls from the unassisted $`1/4`$ to $`45/256`$.
 
 ## What the receiver measures
 
-A hole is a probe in its ground state against the all-excited background. A decay adds a hole. The [all-pairs probe](science/all-pairs.md) superposes the background with every pair of holes, using Fourier phases. Measuring hole parity reveals whether a jump occurred. Allowing a small jump error improves the no-jump signal enough to halve the leading gap of the [split-array Fourier circuit](science/fourier-protocol.md). With protected memory, one can also tag a single hole using overlapping reference states.
+A decay adds a hole. The [all-pairs probe](science/all-pairs.md) superposes the background with every pair of holes, using Fourier phases. Measuring hole parity reveals whether a jump occurred. Allowing a small jump error improves the no-jump signal enough to halve the leading gap of the [split-array Fourier circuit](science/fourier-protocol.md). With protected memory, one can also tag a single hole using overlapping reference states.
 
 For eight sites and $`\gamma=1/2`$, the following are achieved probabilities. The last row is the exact optimum.
 
@@ -44,6 +59,8 @@ The split-array circuit needs only the exposed qubits and $`O(N^2)`$ ideal all-t
 - [Split-array Fourier circuit](science/fourier-protocol.md)
 - [All-pairs probe, compressed tags and achieved scores](science/all-pairs.md)
 - [Memory bounds and converse for arbitrary probes and readouts](science/memory-bounds.md)
+- [Sharp coefficient for proportional memory](science/fractional-memory.md)
+- [Complementary Fourier blocks and readout](science/complementary-probe.md)
 - [Related work](references/RELATED_WORK.md)
 
 ## Learn and reproduce
@@ -54,6 +71,7 @@ The [learning route](learning/README.md) connects the channel and measurement to
 python -m pip install -r verification/requirements.txt
 python verification/check_science.py
 python verification/check_memory.py
+python verification/check_fraction.py
 ```
 
 ## Purpose and contact
