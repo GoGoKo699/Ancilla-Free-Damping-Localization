@@ -54,3 +54,9 @@ The Fourier construction takes a different route through the same discrimination
 The square-root measurement of [Watrous, Eqs. (3.49)–(3.52)](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf) also gives a constructive way to tolerate small jump errors. With eight sites and damping probability one half, the [all-pairs probe](../science/all-pairs.md) puts probability 7/8 on the all-excited state and 1/224 on each of the 28 two-hole words. The receiver measures hole parity, applies the appropriate square-root readout and reports the observed site. The resulting success 0.57155 exceeds the split-array score 0.56976 without using any protected register. The uniform bound over possible receivers comes from the [rank argument](../science/memory-bounds.md#the-jump-gram-and-available-rank).
 
 Use the [30-milestone map](MILESTONES.md) to connect the exact theorem to the different memory scales. The [verification guide](../verification/README.md) describes how to check the finite instances.
+
+## Why there is a threshold at one eighth
+
+Start with the same two tools from Watrous. A single measurement dilation makes it possible to charge both kinds of mistakes. A square-root readout turns small amplitude overlaps into a quadratic error. The [fractional bound](../science/fractional-memory.md) connects them by centering the removal Gram at its mean eigenvalue. The rank of the singleton tags then sets a minimum amount of variation.
+
+As a first calculation, take $`\alpha=1/16`$. Differentiating the scalar bound gives $`\nu=15/128`$, so the two-hole probability is $`15/256`$. At $`\alpha=1/8`$ the minimum moves to the endpoint $`\nu=0`$. To see why both predictions are physically attainable, work out the length-two sign pair in the [construction](../science/complementary-probe.md) and check that both even labels fit the protected budget. The complementary sign recursion and the new measurement tradeoff are developed separately from the textbook.

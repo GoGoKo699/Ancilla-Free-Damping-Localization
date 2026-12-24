@@ -13,3 +13,7 @@
 ## Measurement
 
 The branchwise pure-state optimization uses the square-root measurement and the dual optimum for minimum-error state discrimination. The equal-diagonal Gram condition also appears in the closest position-finding paper. The [reading bridge](../learning/ANCHOR_BRIDGE.md) connects these ingredients to the discrimination semidefinite programs and the Kraus representation in Watrous's textbook.
+
+## Complementary sequences
+
+Benedetto and Sugar Moore, [Geometric properties of Shapiro–Rudin polynomials](https://msp.org/involve/2009/2-4/involve-v2-n4-p07-p.pdf), section 2, equation (2-1), give the sign recursion behind Golay complementary pairs. The constant sum of squared moduli follows from the parallelogram identity. The [fractional-memory construction](../science/complementary-probe.md) uses those pairs on the Fourier frequencies left out of the single-hole tag space. The new step is to realize the missing part of the removal Gram while keeping the no-jump probabilities uniform. The [matching converse](../science/fractional-memory.md) allows arbitrary protected labels and measurements.

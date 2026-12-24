@@ -119,7 +119,7 @@ At fixed $`x`$ the normalized shortfall converges to
 =\frac{1-x}{4}+\frac{x^2(1-\alpha)}{64\alpha}.
 ```
 
-Choose $`x=\min\{1,8\alpha/(1-\alpha)\}`$ for $`\alpha\lt1`$ and $`x=1`$ at one. This minimizes the displayed expression and beats the no-memory limit of $`1/4`$ for every positive fraction. For example, $`d/N\to1/2`$ gives $`1/64`$, one sixteenth of the no-memory gap. This is an achievable curve. The best coefficient for each intermediate fraction remains unknown.
+Choose $`x=\min\{1,8\alpha/(1-\alpha)\}`$ for $`\alpha\lt1`$ and $`x=1`$ at one. This minimizes the displayed expression and beats the no-memory limit of $`1/4`$ for every positive fraction. For example, $`d/N\to1/2`$ gives $`1/64`$, one sixteenth of the no-memory gap. This family attains the [optimal coefficient](fractional-memory.md) for $`1/8\le\alpha\lt1`$. Below one eighth, [complementary pair labels](complementary-probe.md) improve it by changing the jump overlaps while retaining uniform pair probabilities.
 
 **Growing memory, even below linear size.** For $`1\le d\le N`$ take $`x=d/N`$. The bound on $`J`$ and the squared triangle inequality give
 

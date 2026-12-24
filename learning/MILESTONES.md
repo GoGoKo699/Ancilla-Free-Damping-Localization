@@ -1,6 +1,6 @@
 # Thirty milestones in amplitude-damping localization
 
-The **11 background milestones** connect the channel model, the available registers and the discrimination problem. The **19 innovation milestones** begin with exact attainment, then use two contrasting Fourier constructions to explain how the score changes when protected dimensions are missing. Use the [Watrous bridge](ANCHOR_BRIDGE.md) for the source edition, relevant sections and notation.
+The **11 background milestones** connect the channel model, the available registers and the discrimination problem. The **19 innovation milestones** begin with exact attainment, then use Fourier constructions to explain how the score changes when protected dimensions are missing. Use the [Watrous bridge](ANCHOR_BRIDGE.md) for the source edition, relevant sections and notation.
 
 | Phase | Milestones | Scientific role |
 |---|---|---|
@@ -8,7 +8,7 @@ The **11 background milestones** connect the channel model, the available regist
 | Narrative and innovation | [M12](#m12-the-first-two-hole-count-moments)–[M16](#m16-a-compact-reference-that-attains-the-value) | The moment bound and an exact attaining protocol |
 | Narrative and innovation | [M17](#m17-uniqueness-on-the-symmetric-signal-span)–[M22](#m22-sufficiency-and-necessity-of-protected-dimension) | Equality in both branch readouts and the minimum protected dimension |
 | Narrative and innovation | [M23](#m23-a-two-hole-fourier-probe)–[M26](#m26-when-a-small-jump-error-helps) | Perfect jump localization on two halves, then the improvement from allowing small jump errors |
-| Narrative and innovation | [M27](#m27-one-measurement-for-both-branches)–[M30](#m30-the-complete-memory-and-accuracy-comparison) | Loss identity, approximate rank constraints and a quantitative comparison of memory budgets |
+| Narrative and innovation | [M27](#m27-one-measurement-for-both-branches)–[M30](#m30-the-complete-memory-and-accuracy-comparison) | Loss identity, centered rank bounds and the one-eighth transition |
 
 ## Phase I. Background and preliminaries
 
@@ -346,9 +346,9 @@ The **11 background milestones** connect the channel model, the available regist
 
 **Prerequisites.** [M19](#m19-uniform-one-hole-weights-from-equality), [M20](#m20-perfect-jump-localization-and-the-site-labels), [M27](#m27-one-measurement-for-both-branches).
 
-**Conceptual connection.** Limited tag rank, nearly uniform occupation and few jump mistakes force weight into the more expensive multiple-hole sector. This gives the matching second-order bound for sublinear memory.
+**Conceptual connection.** Limited tag rank, nearly uniform occupation and few jump mistakes force weight into the more expensive multiple-hole sector. This gives the matching second-order bound for sublinear memory. For proportional memory, center the rank projection at $`(r/N)I`$. Show that its squared Frobenius norm becomes $`r(1-r/N)`$ and explain why retaining the complementary factor matters.
 
-**Sources.** [Subset estimates](../science/memory-bounds.md#occupations-of-arbitrary-subsets) · [Small-memory bound](../science/memory-bounds.md#the-small-memory-bound)
+**Sources.** [Subset estimates](../science/memory-bounds.md#occupations-of-arbitrary-subsets) · [Small-memory bound](../science/memory-bounds.md#the-small-memory-bound) · [Centered projection](../science/fractional-memory.md#the-rank-constraint-determines-the-crossover)
 
 ### M29 The last missing direction
 
@@ -370,6 +370,6 @@ The **11 background milestones** connect the channel model, the available regist
 
 **Prerequisites.** [M22](#m22-sufficiency-and-necessity-of-protected-dimension), [M26](#m26-when-a-small-jump-error-helps), [M28](#m28-approximate-orthogonality-and-limited-rank), [M29](#m29-the-last-missing-direction).
 
-**Conceptual connection.** A linear dimension can improve the second correction, while matching it requires nearly the entire tag space. The attainable curve at intermediate fractions leaves a precise question about the optimal coefficient.
+**Conceptual connection.** A linear dimension can improve the second correction, while matching it requires nearly the entire tag space. Derive the optimal multiple-hole moment at $`\alpha=1/16`$ and $`1/8`$. Explain why it vanishes at the second fraction. Construct the two length-two sign sequences, sum their intensities and trace how removing the diagonal affects the jump Gram.
 
-**Sources.** [Memory theorem](../science/memory-bounds.md#memory-theorem) · [Achieved scores](../science/all-pairs.md#what-different-memory-sizes-achieve) · [Exact memory](../science/exact-memory.md)
+**Sources.** [Memory theorem](../science/memory-bounds.md#memory-theorem) · [Achieved scores](../science/all-pairs.md#what-different-memory-sizes-achieve) · [Exact memory](../science/exact-memory.md) · [Sharp coefficient](../science/fractional-memory.md) · [Complementary probe](../science/complementary-probe.md)
